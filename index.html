@@ -2,877 +2,2437 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Guía de Viaje Familiar: Valle de Baztán 2025</title>
-    
-    <!-- PWA e iOS Soporte Nativo -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Guía Navarra">
-    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>Guía familiar del Valle de Baztán 2026</title>
+    <meta
+        name="description"
+        content="Guía familiar de siete días por el Valle de Baztán, Navarra."
+    >
+    <meta name="theme-color" content="#064e3b">
+
+    <!-- PWA / iPhone -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+    <meta
+        name="apple-mobile-web-app-title"
+        content="Guía Navarra"
+    >
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
-        body {
-            font-family: 'Outfit', sans-serif;
+        :root {
+            --green-950: #022c22;
+            --green-900: #064e3b;
+            --green-800: #065f46;
+            --green-700: #047857;
+            --green-600: #059669;
+            --green-100: #d1fae5;
+            --green-50: #ecfdf5;
+            --amber-700: #b45309;
+            --amber-100: #fef3c7;
+            --blue-100: #dbeafe;
+            --blue-700: #1d4ed8;
+            --red-100: #fee2e2;
+            --red-700: #b91c1c;
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
             scroll-behavior: smooth;
+            scroll-padding-top: 78px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--slate-50);
+            color: var(--slate-800);
+            font-family:
+                -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                Helvetica, Arial, sans-serif;
+            line-height: 1.55;
             -webkit-tap-highlight-color: transparent;
         }
+
+        a {
+            color: var(--green-700);
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .hero {
+            color: var(--white);
+            text-align: center;
+            padding:
+                max(48px, env(safe-area-inset-top))
+                20px
+                42px;
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(16, 185, 129, 0.35),
+                    transparent 35%
+                ),
+                linear-gradient(145deg, var(--green-950), var(--green-800));
+        }
+
+        .hero-inner {
+            width: min(900px, 100%);
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 0.73rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 14px 0 10px;
+            font-size: clamp(2rem, 6vw, 3.6rem);
+            line-height: 1.08;
+        }
+
+        .hero p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #d1fae5;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .hero-badge {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            background: rgba(2, 44, 34, 0.42);
+            font-size: 0.84rem;
+        }
+
         .sticky-nav {
             position: sticky;
             top: 0;
-            z-index: 50;
+            z-index: 100;
+            display: flex;
+            gap: 8px;
+            padding:
+                10px
+                max(12px, env(safe-area-inset-right))
+                10px
+                max(12px, env(safe-area-inset-left));
+            overflow-x: auto;
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid var(--slate-200);
+            box-shadow: 0 5px 15px rgba(15, 23, 42, 0.06);
+            backdrop-filter: blur(12px);
+            scrollbar-width: none;
+        }
+
+        .sticky-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sticky-nav a {
+            flex: 0 0 auto;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: var(--green-50);
+            color: var(--green-800);
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .sticky-nav a.secondary {
+            background: var(--slate-100);
+            color: var(--slate-700);
+        }
+
+        main {
+            width: min(1160px, calc(100% - 28px));
+            margin: 0 auto;
+            padding: 28px 0 70px;
+        }
+
+        .section {
+            margin-bottom: 28px;
+            padding: clamp(18px, 3vw, 28px);
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 0 0 16px;
+            color: var(--slate-900);
+            font-size: 1.35rem;
+        }
+
+        .section-title .icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--green-100);
+            font-size: 1.35rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .info-card,
+        .activity-card,
+        .restaurant-card {
+            min-width: 0;
+            padding: 17px;
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            background: var(--white);
+        }
+
+        .info-card {
+            background: var(--slate-50);
+        }
+
+        .info-card h3,
+        .activity-card h4,
+        .restaurant-card h4 {
+            margin: 0 0 7px;
+            color: var(--slate-900);
+        }
+
+        .small {
+            color: var(--slate-600);
+            font-size: 0.88rem;
+        }
+
+        .tiny {
+            color: var(--slate-500);
+            font-size: 0.78rem;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 320px;
+            border: 0;
+            border-radius: 14px;
+            background: var(--slate-100);
+        }
+
+        .map-frame.small-map {
+            height: 230px;
+            margin-top: 14px;
+        }
+
+        .day {
+            margin-bottom: 24px;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .day summary {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 19px 50px 19px 20px;
+            cursor: pointer;
+            list-style: none;
+            color: var(--white);
+            background:
+                linear-gradient(135deg, var(--green-900), var(--green-700));
+        }
+
+        .day summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .day summary::after {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            content: "＋";
+            font-size: 1.45rem;
+            transform: translateY(-50%);
+        }
+
+        .day[open] summary::after {
+            content: "−";
+        }
+
+        .day-label {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .day-title {
+            margin: 7px 0 0;
+            font-size: clamp(1rem, 4vw, 1.35rem);
+            line-height: 1.25;
+        }
+
+        .day-budget {
+            flex: 0 0 auto;
+            text-align: right;
+        }
+
+        .day-budget span {
+            display: block;
+            color: #d1fae5;
+            font-size: 0.73rem;
+        }
+
+        .day-budget strong {
+            font-size: 1.2rem;
+        }
+
+        .day-content {
+            padding: clamp(18px, 3vw, 28px);
+        }
+
+        .subheading {
+            margin: 0 0 14px;
+            color: var(--slate-500);
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 0 0 26px 7px;
+            padding-left: 23px;
+            border-left: 3px solid var(--green-100);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 17px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            position: absolute;
+            top: 5px;
+            left: -31px;
+            width: 13px;
+            height: 13px;
+            content: "";
+            border: 3px solid var(--white);
+            border-radius: 50%;
+            background: var(--green-600);
+            box-shadow: 0 0 0 1px var(--green-100);
+        }
+
+        .timeline-time {
+            color: var(--slate-500);
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .timeline-title {
+            margin-top: 2px;
+            color: var(--slate-900);
+            font-weight: 800;
+        }
+
+        .timeline-note {
+            margin-top: 2px;
+            color: var(--slate-600);
+            font-size: 0.85rem;
+        }
+
+        .activity-card {
+            background: var(--slate-50);
+        }
+
+        .activity-meta {
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .restaurant-card {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, var(--green-50), var(--white));
+        }
+
+        .restaurant-tag {
+            align-self: flex-start;
+            margin-bottom: 8px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: var(--green-100);
+            color: var(--green-800);
+            font-size: 0.66rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .restaurant-card .button {
+            margin-top: auto;
+        }
+
+        .warning,
+        .confirmed,
+        .ev-box {
+            margin: 16px 0;
+            padding: 13px 15px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+        }
+
+        .warning {
+            color: #78350f;
+            background: var(--amber-100);
+            border: 1px solid #fcd34d;
+        }
+
+        .confirmed {
+            color: #14532d;
+            background: var(--green-100);
+            border: 1px solid #6ee7b7;
+        }
+
+        .ev-box {
+            color: #1e3a8a;
+            background: var(--blue-100);
+            border: 1px solid #93c5fd;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 42px;
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 10px;
+            color: var(--white);
+            background: var(--green-700);
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            background: var(--green-800);
+        }
+
+        .button.secondary {
+            color: var(--green-800);
+            background: var(--green-100);
+        }
+
+        .button.neutral {
+            color: var(--slate-800);
+            background: var(--slate-100);
+        }
+
+        .checklist-group {
+            margin: 18px 0;
+        }
+
+        .checklist-group h3 {
+            margin: 0 0 8px;
+            color: var(--green-800);
+            font-size: 1rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            margin-bottom: 8px;
+            padding: 12px;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .check-item:hover {
+            background: var(--slate-50);
+        }
+
+        .check-item input {
+            width: 19px;
+            height: 19px;
+            margin-top: 2px;
+            accent-color: var(--green-700);
+        }
+
+        .check-item.checked .check-label {
+            color: var(--slate-500);
+            text-decoration: line-through;
+        }
+
+        .budget-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--slate-200);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--slate-500);
+            font-size: 0.77rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 0.88rem;
+        }
+
+        td:last-child,
+        th:last-child {
+            text-align: right;
+        }
+
+        .progress-shell {
+            height: 14px;
+            margin-top: 18px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: var(--slate-200);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background:
+                linear-gradient(90deg, var(--green-600), var(--green-800));
+        }
+
+        .grand-total {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 17px;
+            padding-top: 17px;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .grand-total strong {
+            color: var(--green-800);
+            font-size: 1.6rem;
+        }
+
+        footer {
+            padding:
+                30px
+                max(20px, env(safe-area-inset-right))
+                max(35px, env(safe-area-inset-bottom))
+                max(20px, env(safe-area-inset-left));
+            color: var(--slate-300);
+            text-align: center;
+            background: var(--slate-900);
+            font-size: 0.8rem;
+        }
+
+        .back-top {
+            position: fixed;
+            right: max(16px, env(safe-area-inset-right));
+            bottom: max(16px, env(safe-area-inset-bottom));
+            z-index: 80;
+            display: grid;
+            width: 46px;
+            height: 46px;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--white);
+            background: var(--green-700);
+            box-shadow: var(--shadow);
+            text-decoration: none;
+        }
+
+        @media (max-width: 850px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .day summary {
+                align-items: flex-start;
+            }
+
+            .day-budget {
+                min-width: 74px;
+            }
+
+            .map-frame {
+                height: 260px;
+            }
+
+            .map-frame.small-map {
+                height: 210px;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .grand-total {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            .sticky-nav,
+            .back-top,
+            .button-row,
+            .map-frame {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            main {
+                width: 100%;
+            }
+
+            .section,
+            .day {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .day:not([open]) > *:not(summary) {
+                display: block;
+            }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
 
-    <!-- Header / Hero Section -->
-    <header class="relative bg-emerald-900 text-white py-12 px-6 text-center shadow-md">
-        <div class="max-w-4xl mx-auto">
-            <span class="bg-emerald-700 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Agencia de Viajes de Naturaleza</span>
-            <h1 class="text-3xl md:text-5xl font-bold mt-3 mb-2">Aventura Familiar en el Valle de Baztán</h1>
-            <p class="text-emerald-200 text-sm md:text-base max-w-2xl mx-auto">
-                Un itinerario de 7 días diseñado a medida para 2 adultos y 2 niñas (11 y 8 años). Naturaleza, misterio, animales y relax a un ritmo adaptado y sin largos trayectos en coche.
-            </p>
-            <div class="mt-6 flex flex-wrap justify-center gap-4 text-xs md:text-sm">
-                <span class="bg-emerald-800/60 px-3 py-1.5 rounded-lg border border-emerald-700/50 flex items-center gap-1">
-                    <i data-lucide="calendar" class="w-4 h-4"></i> 02/08 al 09/08
-                </span>
-                <span class="bg-emerald-800/60 px-3 py-1.5 rounded-lg border border-emerald-700/50 flex items-center gap-1">
-                    <i data-lucide="map-pin" class="w-4 h-4"></i> Base: Camping Baztán (Erratzu)
-                </span>
-                <span class="bg-emerald-800/60 px-3 py-1.5 rounded-lg border border-emerald-700/50 flex items-center gap-1">
-                    <i data-lucide="zap" class="w-4 h-4"></i> Coche Eléctrico (Trayectos Cortos)
-                </span>
-            </div>
+<body id="top">
+
+<header class="hero">
+    <div class="hero-inner">
+        <span class="hero-label">Guía familiar de naturaleza</span>
+
+        <h1>Aventura familiar en el Valle de Baztán</h1>
+
+        <p>
+            Itinerario de siete días para dos adultos y dos niñas de
+            11 y 8 años, con naturaleza, cuevas, animales, agua y aventura
+            a un ritmo relajado.
+        </p>
+
+        <div class="hero-badges">
+            <span class="hero-badge">📅 2–8 de agosto de 2026</span>
+            <span class="hero-badge">📍 Base: Camping Baztán</span>
+            <span class="hero-badge">👨‍👩‍👧‍👧 2 adultos + 2 niñas</span>
+            <span class="hero-badge">⚡ Coche eléctrico · autonomía ~300 km</span>
         </div>
-    </header>
+    </div>
+</header>
 
-    <!-- Sticky Navigation Bar -->
-    <nav class="sticky-nav bg-white border-b border-slate-200 shadow-sm overflow-x-auto whitespace-nowrap py-3 px-4 flex gap-2 justify-start md:justify-center">
-        <a href="#info-practica" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">Info Base</a>
-        <a href="#day1" class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Dom 02</a>
-        <a href="#day2" class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Lun 03</a>
-        <a href="#day3" class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Mar 04</a>
-        <a href="#day4" class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Mié 05</a>
-        <a href="#day5" class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Jue 06</a>
-        <a href="#day6" class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Vie 07</a>
-        <a href="#day7" class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Sáb 08</a>
-        <a href="#checklist" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">Reservas</a>
-        <a href="#presupuesto" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">Presupuesto</a>
-    </nav>
+<nav class="sticky-nav" aria-label="Navegación principal">
+    <a class="secondary" href="#info-practica">Info</a>
+    <a href="#day1">Dom 02</a>
+    <a href="#day2">Lun 03</a>
+    <a href="#day3">Mar 04</a>
+    <a href="#day4">Mié 05</a>
+    <a href="#day5">Jue 06</a>
+    <a href="#day6">Vie 07</a>
+    <a href="#day7">Sáb 08</a>
+    <a class="secondary" href="#checklist">Reservas</a>
+    <a class="secondary" href="#presupuesto">Presupuesto</a>
+</nav>
 
-    <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+<main>
 
-        <!-- SECTION: PRACTICAL INFO & CAMPING BASE -->
-        <section id="info-practica" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div class="flex items-center gap-3 mb-4 border-b pb-3">
-                <div class="p-2 bg-emerald-100 text-emerald-800 rounded-lg">
-                    <i data-lucide="home" class="w-6 h-6"></i>
-                </div>
-                <div>
-                    <h2 class="text-xl font-bold text-slate-900">Tu Base de Operaciones: Camping Baztán</h2>
-                    <p class="text-xs text-slate-500">Erratzu, Navarra</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="space-y-2 text-sm">
-                    <p class="font-semibold text-slate-700">📍 Ubicación Exacta</p>
-                    <p class="text-slate-600">Carretera de Francia S/N, 31714 Erratzu, Navarra, España</p>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Camping+Baztan+Erratzu+Navarra" target="_blank" class="inline-flex items-center gap-1 text-emerald-600 font-medium hover:underline text-xs">
-                        <i data-lucide="map" class="w-3.5 h-3.5"></i> Abrir ubicación en Google Maps
+    <!-- INFORMACIÓN PRÁCTICA -->
+    <section id="info-practica" class="section">
+        <h2 class="section-title">
+            <span class="icon">🏕️</span>
+            Camping Baztán: base del viaje
+        </h2>
+
+        <div class="grid grid-3">
+            <article class="info-card">
+                <h3>📍 Dirección y contacto</h3>
+                <p class="small">
+                    Carretera de Francia, s/n<br>
+                    31714 Erratzu, Navarra
+                </p>
+                <p class="small">
+                    Teléfono:
+                    <a href="tel:+34948453133">+34 948 453 133</a><br>
+                    Correo:
+                    <a href="mailto:campingbaztan@campingbaztan.com">
+                        campingbaztan@campingbaztan.com
                     </a>
-                </div>
-                <div class="space-y-2 text-sm">
-                    <p class="font-semibold text-slate-700">📞 Contacto y Servicios</p>
-                    <p class="text-slate-600">Tel: [+34] 948 453 133<br>Email: campingbaztan@campingbaztan.com</p>
-                    <p class="text-xs text-slate-500">Piscina exterior, Wifi global, zona infantil, restaurante y supermercado.</p>
-                </div>
-                <div class="space-y-2 text-sm">
-                    <p class="font-semibold text-slate-700">💡 Normas y Confort</p>
-                    <p class="text-slate-600">A solo 50m (5 min andando) del pintoresco pueblo de Erratzu para cenas tranquilas sin necesidad de usar el coche.</p>
-                    <span class="inline-block bg-amber-100 text-amber-800 text-xs px-2.5 py-0.5 rounded-full font-medium">Pet-Friendly</span>
-                </div>
-            </div>
-        </section>
+                </p>
+                <a
+                    class="button secondary"
+                    href="https://www.google.com/maps/search/?api=1&query=Camping%20Baztan%20Erratzu%20Navarra"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    📍 Abrir en Google Maps
+                </a>
+            </article>
 
-        <!-- SECTION: TRIP OVERVIEW MAP -->
-        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div class="flex items-center gap-3 mb-4">
-                <div class="p-2 bg-emerald-100 text-emerald-800 rounded-lg">
-                    <i data-lucide="map-pinned" class="w-6 h-6"></i>
-                </div>
-                <h2 class="text-xl font-bold text-slate-900">Mapa de Rutas y Puntos de Interés</h2>
-            </div>
-            <p class="text-sm text-slate-600 mb-4">
-                Todas las actividades seleccionadas se encuentran a muy corta distancia de Erratzu, garantizando un consumo óptimo de la batería de tu coche eléctrico y la máxima comodidad para las niñas.
-            </p>
-            <div class="w-full h-80 rounded-xl overflow-hidden border border-slate-200">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d185293.456201648!2d-1.6375001309855307!3d43.16781284242699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd511394f4104273%3A0x62955f082e66249e!2sValle%20del%20Bazt%C3%A1n!5e0!3m2!1ses!2ses!4v1710000000000!5m2!1ses!2ses" class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
-            </div>
-        </section>
+            <article class="info-card">
+                <h3>🛎️ Servicios</h3>
+                <p class="small">
+                    Piscina exterior, juegos infantiles, wifi,
+                    bar-restaurante, supermercado, pan recién hecho,
+                    parcelas y bungalows.
+                </p>
+                <p class="small">
+                    Erratzu se encuentra a unos cinco minutos andando,
+                    por lo que algunas cenas pueden hacerse sin utilizar
+                    el coche.
+                </p>
+            </article>
 
-        <!-- DAY-BY-DAY ITINERARY -->
-        <div class="space-y-8">
-            <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="compass" class="w-7 h-7 text-emerald-700"></i> Plan de Viaje Detallado
-            </h2>
+            <article class="info-card">
+                <h3>🐕 Mascotas y horarios</h3>
+                <p class="small">
+                    El camping se presenta como pet-friendly, pero deben
+                    consultarse las condiciones específicas del alojamiento
+                    y el reglamento para mascotas.
+                </p>
+                <p class="small">
+                    ⚠️ Los horarios exactos de entrada, salida, piscina y
+                    restauración deben confirmarse directamente con el camping.
+                </p>
+                <a
+                    class="button secondary"
+                    href="https://www.campingbaztan.com"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    🌐 Web del camping
+                </a>
+            </article>
+        </div>
+    </section>
 
-            <!-- DAY 1 -->
-            <div id="day1" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="bg-emerald-800 text-white p-5 flex flex-wrap justify-between items-center gap-4">
-                    <div>
-                        <span class="text-xs font-semibold bg-emerald-700 px-2.5 py-1 rounded-full uppercase">Día 1</span>
-                        <h3 class="text-lg md:text-xl font-bold mt-1">Domingo 02/08: Llegada, Toma de Contacto y Cascada de Xorroxin</h3>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-emerald-200">Presupuesto Estimado</p>
-                        <p class="text-lg font-bold">~85 €</p>
-                    </div>
-                </div>
-                <div class="p-6 space-y-6">
-                    <!-- Timeline -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Cronograma del Día</h4>
-                        <div class="relative border-l-2 border-emerald-100 pl-4 space-y-4">
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">12:00 - 13:00</p>
-                                <p class="text-sm font-bold text-slate-800">Llegada al Camping Baztán y Check-in</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">13:00 - 14:30</p>
-                                <p class="text-sm font-bold text-slate-800">Almuerzo de bienvenida en el restaurante del Camping</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">14:30 - 16:30</p>
-                                <p class="text-sm font-bold text-slate-800">Siesta y relax en la piscina</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">16:30 - 19:30</p>
-                                <p class="text-sm font-bold text-slate-800">Ruta de Senderismo: Cascada de Xorroxin</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">20:30</p>
-                                <p class="text-sm font-bold text-slate-800">Cena tranquila en Erratzu</p>
-                            </div>
-                        </div>
-                    </div>
+    <!-- CAMBIOS CONFIRMADOS -->
+    <section class="section">
+        <h2 class="section-title">
+            <span class="icon">✅</span>
+            Cambios importantes del itinerario
+        </h2>
 
-                    <!-- Highlight Activity -->
-                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                        <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
-                            <i data-lucide="trees" class="w-4 h-4 text-emerald-700"></i> Actividad Destacada: Cascada de Xorroxin
-                        </h4>
-                        <p class="text-xs text-slate-600 mb-3">
-                            Una ruta circular de unos 5.6 km con muy poco desnivel, perfecta para las niñas. Discurre entre castaños y robles centenarios siguiendo el curso del río.
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                            <div class="space-y-1">
-                                <p class="font-semibold text-slate-700">📍 Ubicación de salida:</p>
-                                <p class="text-slate-600">Aparcamiento de Gorostapolo, Erratzu</p>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Cascada+de+Xorroxin+Erratzu+Navarra" target="_blank" class="text-emerald-600 hover:underline flex items-center gap-0.5">
-                                    <i data-lucide="external-link" class="w-3 h-3"></i> Abrir en Google Maps
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Restaurants -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Almuerzo (~13:00)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Restaurante Camping Baztán</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Camping+Baztan+Erratzu+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cena (~20:30)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Herriko Taberna Erratzu</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Herriko+Taberna+Erratzu+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Route Button -->
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                        <a href="https://www.google.com/maps/dir/?api=1&origin=Camping+Baztan+Erratzu&destination=Cascada+de+Xorroxin+Erratzu" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
-                            <i data-lucide="navigation" class="w-4 h-4"></i> Ver ruta del Día 1 en Google Maps
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 2 -->
-            <div id="day2" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="bg-emerald-800 text-white p-5 flex flex-wrap justify-between items-center gap-4">
-                    <div>
-                        <span class="text-xs font-semibold bg-emerald-700 px-2.5 py-1 rounded-full uppercase">Día 2</span>
-                        <h3 class="text-lg md:text-xl font-bold mt-1">Lunes 03/08: Cuevas de Zugarramurdi y Parque de la Naturaleza de Bertiz</h3>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-emerald-200">Presupuesto Estimado</p>
-                        <p class="text-lg font-bold">~110 €</p>
-                    </div>
-                </div>
-                <div class="p-6 space-y-6">
-                    <!-- Timeline -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Cronograma del Día</h4>
-                        <div class="relative border-l-2 border-emerald-100 pl-4 space-y-4">
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">09:30 - 10:00</p>
-                                <p class="text-sm font-bold text-slate-800">Trayecto en coche a Zugarramurdi (25 km)</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">10:00 - 12:30</p>
-                                <p class="text-sm font-bold text-slate-800">Visita a las Cuevas de las Brujas de Zugarramurdi</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">13:00 - 14:30</p>
-                                <p class="text-sm font-bold text-slate-800">Almuerzo familiar en Zugarramurdi</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">15:00 - 18:00</p>
-                                <p class="text-sm font-bold text-slate-800">Paseo sombreado por el Parque Natural de Bertiz</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">20:30</p>
-                                <p class="text-sm font-bold text-slate-800">Cena en Elizondo</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Highlight Activity -->
-                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                        <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-700"></i> Actividad Destacada: Cuevas de Zugarramurdi
-                        </h4>
-                        <p class="text-xs text-slate-600 mb-3">
-                            Conocida como la "Cueva de las Brujas", es un impresionante túnel natural excavado por el agua.
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                            <div class="space-y-1">
-                                <p class="font-semibold text-slate-700">📍 Dirección:</p>
-                                <p class="text-slate-600">Beitikokarrika s/n, 31710 Zugarramurdi, Navarra</p>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Cuevas+de+Zugarramurdi+Navarra" target="_blank" class="text-emerald-600 hover:underline flex items-center gap-0.5">
-                                    <i data-lucide="external-link" class="w-3 h-3"></i> Abrir en Google Maps
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Restaurants -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Almuerzo (~13:00)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Restaurante Azketa (Zugarramurdi)</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Azketa+Zugarramurdi+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cena (~20:30)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Restaurante Santxotena (Elizondo)</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Santxotena+Elizondo+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Route Button -->
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                        <a href="https://www.google.com/maps/dir/?api=1&origin=Camping+Baztan+Erratzu&waypoints=Cuevas+de+Zugarramurdi+Navarra|Parque+Natural+Senorio+de+Bertiz&destination=Restaurante+Santxotena+Elizondo" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
-                            <i data-lucide="navigation" class="w-4 h-4"></i> Ver ruta del Día 2 en Google Maps
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 3 -->
-            <div id="day3" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="bg-emerald-800 text-white p-5 flex flex-wrap justify-between items-center gap-4">
-                    <div>
-                        <span class="text-xs font-semibold bg-emerald-700 px-2.5 py-1 rounded-full uppercase">Día 3</span>
-                        <h3 class="text-lg md:text-xl font-bold mt-1">Martes 04/08: Fauna en Etxalar y Baño en el Río</h3>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-emerald-200">Presupuesto Estimado</p>
-                        <p class="text-lg font-bold">~90 €</p>
-                    </div>
-                </div>
-                <div class="p-6 space-y-6">
-                    <!-- Timeline -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Cronograma del Día</h4>
-                        <div class="relative border-l-2 border-emerald-100 pl-4 space-y-4">
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">09:30 - 10:15</p>
-                                <p class="text-sm font-bold text-slate-800">Trayecto a Etxalar (28 km)</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">10:15 - 12:45</p>
-                                <p class="text-sm font-bold text-slate-800">Ruta de las Palomeras de Etxalar</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">13:00 - 14:30</p>
-                                <p class="text-sm font-bold text-slate-800">Almuerzo tradicional en Etxalar</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">15:00 - 18:00</p>
-                                <p class="text-sm font-bold text-slate-800">Tarde de baño refrescante en las pozas fluviales de Oronoz-Mugairi</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">20:30</p>
-                                <p class="text-sm font-bold text-slate-800">Cena en Elizondo</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Highlight Activity -->
-                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                        <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
-                            <i data-lucide="droplet" class="w-4 h-4 text-emerald-700"></i> Actividad Destacada: Baño en las Pozas de Oronoz-Mugairi
-                        </h4>
-                        <p class="text-xs text-slate-600 mb-3">
-                            Zonas de baño naturales habilitadas en el río Baztán. Aguas cristalinas y tranquilas rodeadas de árboles.
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                            <div class="space-y-1">
-                                <p class="font-semibold text-slate-700">📍 Ubicación:</p>
-                                <p class="text-slate-600">Oronoz-Mugairi, Navarra</p>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Oronoz-Mugairi+Navarra" target="_blank" class="text-emerald-600 hover:underline flex items-center gap-0.5">
-                                    <i data-lucide="external-link" class="w-3 h-3"></i> Abrir en Google Maps
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Restaurants -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Almuerzo (~13:00)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Herriko Taberna Etxalar</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Herriko+Taberna+Etxalar+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cena (~20:30)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Bar Txokolo (Elizondo)</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Bar+Txokolo+Elizondo+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Route Button -->
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                        <a href="https://www.google.com/maps/dir/?api=1&origin=Camping+Baztan+Erratzu&waypoints=Etxalar+Navarra|Oronoz-Mugairi+Navarra&destination=Bar+Txokolo+Elizondo" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
-                            <i data-lucide="navigation" class="w-4 h-4"></i> Ver ruta del Día 4 en Google Maps
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 4 (NUEVA ACTIVIDAD CERCANA) -->
-            <div id="day4" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="bg-emerald-800 text-white p-5 flex flex-wrap justify-between items-center gap-4">
-                    <div>
-                        <span class="text-xs font-semibold bg-emerald-700 px-2.5 py-1 rounded-full uppercase">Día 4</span>
-                        <h3 class="text-lg md:text-xl font-bold mt-1">Miércoles 05/08: Diversión y Tirolinas en Irrisarri Land (Igantzi)</h3>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-emerald-200">Presupuesto Estimado</p>
-                        <p class="text-lg font-bold">~145 €</p>
-                    </div>
-                </div>
-                <div class="p-6 space-y-6">
-                    <!-- Timeline -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Cronograma del Día</h4>
-                        <div class="relative border-l-2 border-emerald-100 pl-4 space-y-4">
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">09:30 - 10:00</p>
-                                <p class="text-sm font-bold text-slate-800">Trayecto corto a Igantzi (~28 km / 30 min)</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">10:00 - 13:30</p>
-                                <p class="text-sm font-bold text-slate-800">Mañana de aventura en Irrisarri Land (Tirolinas, puentes colgantes, karts sin motor)</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">13:30 - 15:00</p>
-                                <p class="text-sm font-bold text-slate-800">Almuerzo en la Taberna de Irrisarri Land</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">15:00 - 17:30</p>
-                                <p class="text-sm font-bold text-slate-800">Tarde en el pabellón cubierto (Jolastoki) o ruta de los sentidos</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">18:00 - 18:30</p>
-                                <p class="text-sm font-bold text-slate-800">Regreso rápido al Camping Baztán para descansar</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Highlight Activity -->
-                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                        <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
-                            <i data-lucide="trees" class="w-4 h-4 text-emerald-700"></i> Actividad Destacada: Parque de Aventura Irrisarri Land
-                        </h4>
-                        <p class="text-xs text-slate-600 mb-3">
-                            Un parque de naturaleza y aventura perfecto para toda la familia. Cuenta con un puente colgante de 140 metros de largo, tirolinas espectaculares y un pabellón cubierto gigante con camas elásticas y karts para las niñas.
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                            <div class="space-y-1">
-                                <p class="font-semibold text-slate-700">📍 Dirección:</p>
-                                <p class="text-slate-600">Lugar Barrio Irisarri, 1, 31790 Igantzi, Navarra</p>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Irrisarri+Land+Igantzi+Navarra" target="_blank" class="text-emerald-600 hover:underline flex items-center gap-0.5">
-                                    <i data-lucide="external-link" class="w-3 h-3"></i> Abrir en Google Maps
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Restaurants -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Almuerzo (~13:30)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">La Taberna de Irrisarri Land</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Irrisarri+Land+Igantzi+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cena (~20:30)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Restaurante Camping Baztán (Erratzu)</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Camping+Baztan+Erratzu+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Route Button -->
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                        <a href="https://www.google.com/maps/dir/?api=1&origin=Camping+Baztan+Erratzu&destination=Irrisarri+Land+Igantzi" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
-                            <i data-lucide="navigation" class="w-4 h-4"></i> Ver ruta del Día 3 en Google Maps
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- DAY 5 -->
-            <div id="day5" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="bg-emerald-800 text-white p-5 flex flex-wrap justify-between items-center gap-4">
-                    <div>
-                        <span class="text-xs font-semibold bg-emerald-700 px-2.5 py-1 rounded-full uppercase">Día 5</span>
-                        <h3 class="text-lg md:text-xl font-bold mt-1">Jueves 06/08: Aventura en los Árboles y Cuevas de Urdax</h3>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-emerald-200">Presupuesto Estimado</p>
-                        <p class="text-lg font-bold">~140 €</p>
-                    </div>
-                </div>
-                <div class="p-6 space-y-6">
-                    <!-- Timeline -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Cronograma del Día</h4>
-                        <div class="relative border-l-2 border-emerald-100 pl-4 space-y-4">
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">09:30 - 10:00</p>
-                                <p class="text-sm font-bold text-slate-800">Trayecto a Narbarte (20 km)</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">10:00 - 12:45</p>
-                                <p class="text-sm font-bold text-slate-800">BKZ Navarra Aventura (Parque de Árboles)</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">13:00 - 14:30</p>
-                                <p class="text-sm font-bold text-slate-800">Almuerzo en Narbarte</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">15:30 - 17:30</p>
-                                <p class="text-sm font-bold text-slate-800">Visita guiada a las Cuevas de Ikaburu (Urdax)</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">20:30</p>
-                                <p class="text-sm font-bold text-slate-800">Cena relajada en Erratzu</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Highlight Activity -->
-                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                        <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
-                            <i data-lucide="shield" class="w-4 h-4 text-emerald-700"></i> Actividad Destacada: Cuevas de Ikaburu (Urdax)
-                        </h4>
-                        <p class="text-xs text-slate-600 mb-3">
-                            Una de las cuevas más bonitas y accesibles de Navarra.
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                            <div class="space-y-1">
-                                <p class="font-semibold text-slate-700">📍 Dirección:</p>
-                                <p class="text-slate-600">Barrio Leorlas s/n, 31711 Urdax, Navarra</p>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Cuevas+de+Urdax+Ikaburu+Navarra" target="_blank" class="text-emerald-600 hover:underline flex items-center gap-0.5">
-                                    <i data-lucide="external-link" class="w-3 h-3"></i> Abrir en Google Maps
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Restaurants -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Almuerzo (~13:00)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Restaurante Urgain (Narbarte)</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Urgain+Narbarte+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cena (~20:30)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Koxka Taberna (Erratzu)</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Koxka+Taberna+Erratzu+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Route Button -->
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                        <a href="https://www.google.com/maps/dir/?api=1&origin=Camping+Baztan+Erratzu&waypoints=Narbarte+Navarra|Cuevas+de+Urdax+Ikaburu+Navarra&destination=Koxka+Taberna+Erratzu" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
-                            <i data-lucide="navigation" class="w-4 h-4"></i> Ver ruta del Día 5 en Google Maps
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 6 -->
-            <div id="day6" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="bg-emerald-800 text-white p-5 flex flex-wrap justify-between items-center gap-4">
-                    <div>
-                        <span class="text-xs font-semibold bg-emerald-700 px-2.5 py-1 rounded-full uppercase">Día 6</span>
-                        <h3 class="text-lg md:text-xl font-bold mt-1">Viernes 07/08: Senda de los Robles Milenarios</h3>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-emerald-200">Presupuesto Estimado</p>
-                        <p class="text-lg font-bold">~120 €</p>
-                    </div>
-                </div>
-                <div class="p-6 space-y-6">
-                    <!-- Timeline -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Cronograma del Día</h4>
-                        <div class="relative border-l-2 border-emerald-100 pl-4 space-y-4">
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">09:00 - 10:15</p>
-                                <p class="text-sm font-bold text-slate-800">Trayecto a Etxarri Aranatz (~65 km)</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">10:15 - 12:45</p>
-                                <p class="text-sm font-bold text-slate-800">Ruta de los Robles Milenarios</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">13:00 - 14:30</p>
-                                <p class="text-sm font-bold text-slate-800">Almuerzo familiar en Etxarri Aranatz</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">15:00 - 18:00</p>
-                                <p class="text-sm font-bold text-slate-800">Tarde de relax y juegos en el Camping Baztán</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">20:30</p>
-                                <p class="text-sm font-bold text-slate-800">Cena especial de despedida en Elizondo</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Highlight Activity -->
-                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                        <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
-                            <i data-lucide="paw-print" class="w-4 h-4 text-emerald-700"></i> Actividad Destacada: Senda de los Robles Milenarios
-                        </h4>
-                        <p class="text-xs text-slate-600 mb-3">
-                            Un paseo circular de 5 km sin apenas desnivel.
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                            <div class="space-y-1">
-                                <p class="font-semibold text-slate-700">📍 Ubicación de inicio:</p>
-                                <p class="text-slate-600">Camping de Etxarri Aranatz, Navarra</p>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Camping+Etxarri+Aranatz+Navarra" target="_blank" class="text-emerald-600 hover:underline flex items-center gap-0.5">
-                                    <i data-lucide="external-link" class="w-3 h-3"></i> Abrir en Google Maps
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Restaurants -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Almuerzo (~13:00)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Restaurante Camping Etxarri</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Camping+Etxarri+Aranatz+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cena (~20:30)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Restaurante Eskisarri (Elizondo)</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Eskisarri+Elizondo+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Route Button -->
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                        <a href="https://www.google.com/maps/dir/?api=1&origin=Camping+Baztan+Erratzu&waypoints=Camping+Etxarri+Aranatz+Navarra&destination=Restaurante+Eskisarri+Elizondo" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 transition">
-                            <i data-lucide="navigation" class="w-4 h-4"></i> Ver ruta del Día 6 en Google Maps
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 7 -->
-            <div id="day7" class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="bg-emerald-800 text-white p-5 flex flex-wrap justify-between items-center gap-4">
-                    <div>
-                        <span class="text-xs font-semibold bg-emerald-700 px-2.5 py-1 rounded-full uppercase">Día 7</span>
-                        <h3 class="text-lg md:text-xl font-bold mt-1">Sábado 08/08: Despedida del Valle y Regreso</h3>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs text-emerald-200">Presupuesto Estimado</p>
-                        <p class="text-lg font-bold">~50 €</p>
-                    </div>
-                </div>
-                <div class="p-6 space-y-6">
-                    <!-- Timeline -->
-                    <div>
-                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Cronograma del Día</h4>
-                        <div class="relative border-l-2 border-emerald-100 pl-4 space-y-4">
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">09:00 - 11:00</p>
-                                <p class="text-sm font-bold text-slate-800">Check-out y recogida de equipaje</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">11:00 - 13:00</p>
-                                <p class="text-sm font-bold text-slate-800">Últimas compras en Elizondo</p>
-                            </div>
-                            <div class="relative">
-                                <div class="absolute -left-6 top-1.5 bg-emerald-600 w-3.5 h-3.5 rounded-full border-2 border-white"></div>
-                                <p class="text-xs font-semibold text-slate-500">13:00 - 14:30</p>
-                                <p class="text-sm font-bold text-slate-800">Almuerzo de despedida</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Highlight Activity -->
-                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
-                        <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
-                            <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-700"></i> Actividad Destacada: Paseo por Elizondo y Chocolate de Malkorra
-                        </h4>
-                        <p class="text-xs text-slate-600 mb-3">
-                            No os podéis ir sin probar el "Urrakin Egina" de la mítica pastelería Malkorra.
-                        </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                            <div class="space-y-1">
-                                <p class="font-semibold text-slate-700">📍 Dirección:</p>
-                                <p class="text-slate-600">Pastelería Malkorra, Calle Santiago 15, Elizondo</p>
-                                <a href="https://www.google.com/maps/search/?api=1&query=Pasteleria+Malkorra+Elizondo+Navarra" target="_blank" class="text-emerald-600 hover:underline flex items-center gap-0.5">
-                                    <i data-lucide="external-link" class="w-3 h-3"></i> Abrir en Google Maps
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Restaurants -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-slate-100 rounded-xl p-4 bg-emerald-50/30">
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Almuerzo (~13:00)</span>
-                            <h5 class="font-bold text-slate-800 text-sm mt-1">Restaurante Zubipunta (Elizondo)</h5>
-                            <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Zubipunta+Elizondo+Navarra" target="_blank" class="text-xs text-emerald-600 hover:underline flex items-center gap-0.5 mt-1">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i> Cómo llegar (Google Maps)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="confirmed">
+            <strong>Lunes 3 de agosto:</strong>
+            se mantienen las Cuevas de Zugarramurdi. Las entradas ya están
+            compradas y esta fecha no se modifica.
         </div>
 
-        <!-- SECTION: RESERVATIONS CHECKLIST -->
-        <section id="checklist" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div class="flex items-center gap-3 mb-4 border-b pb-3">
-                <div class="p-2 bg-emerald-100 text-emerald-800 rounded-lg">
-                    <i data-lucide="check-square" class="w-6 h-6"></i>
+        <div class="confirmed">
+            <strong>Martes 4 de agosto:</strong>
+            Etxalar, paseo por el entorno de las Palomeras y baño o descanso
+            junto al río.
+        </div>
+
+        <div class="confirmed">
+            <strong>Miércoles 5 de agosto:</strong>
+            IrriSarri Land, evitando los días de cierre indicados durante
+            el proceso de compra.
+        </div>
+    </section>
+
+    <!-- MAPA GENERAL -->
+    <section class="section">
+        <h2 class="section-title">
+            <span class="icon">🗺️</span>
+            Mapa general del viaje
+        </h2>
+
+        <p class="small">
+            El mapa se centra en Camping Baztán. Los botones diarios abren
+            las rutas completas con las principales paradas y restaurantes.
+        </p>
+
+        <iframe
+            class="map-frame"
+            title="Mapa de Camping Baztán y el Valle de Baztán"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Camping%20Baztan%20Erratzu%20Navarra&output=embed"
+        ></iframe>
+    </section>
+
+    <section aria-labelledby="itinerary-title">
+        <h2 id="itinerary-title" class="section-title">
+            <span class="icon">🧭</span>
+            Plan diario
+        </h2>
+
+        <div id="days-container"></div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section id="checklist" class="section">
+        <h2 class="section-title">
+            <span class="icon">☑️</span>
+            Lista interactiva de reservas
+        </h2>
+
+        <p class="small">
+            Las casillas se guardan automáticamente en el dispositivo.
+        </p>
+
+        <div id="checklist-container"></div>
+
+        <button id="reset-checklist" class="button neutral" type="button">
+            ↺ Desmarcar todas
+        </button>
+    </section>
+
+    <!-- PRESUPUESTO -->
+    <section id="presupuesto" class="section">
+        <h2 class="section-title">
+            <span class="icon">💶</span>
+            Presupuesto estimado
+        </h2>
+
+        <p class="small">
+            Estimación para cuatro personas. Incluye el valor de las entradas,
+            aunque las Cuevas de Zugarramurdi ya estén pagadas. No incluye
+            alojamiento. Las comidas y tarifas pueden variar.
+        </p>
+
+        <div class="budget-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Día</th>
+                        <th>Actividades</th>
+                        <th>Comidas</th>
+                        <th>EV / parking</th>
+                        <th>Acumulado</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="budget-body"></tbody>
+            </table>
+        </div>
+
+        <div class="progress-shell" aria-hidden="true">
+            <div class="progress-bar"></div>
+        </div>
+
+        <div class="grand-total">
+            <div>
+                <strong style="font-size:1rem;color:var(--slate-900)">
+                    Total orientativo del viaje
+                </strong>
+                <div class="tiny">
+                    Actividades, dos comidas diarias, aparcamiento y carga.
                 </div>
-                <div>
-                    <h2 class="text-xl font-bold text-slate-900">Lista de Reservas Recomendadas</h2>
-                    <p class="text-xs text-slate-500">Asegura tu plaza con antelación para viajar sin sorpresas en agosto.</p>
-                </div>
             </div>
-            <div class="space-y-3">
-                <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition">
-                    <input type="checkbox" class="mt-1 w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500">
-                    <div class="text-sm">
-                        <p class="font-semibold text-slate-800">Alojamiento en Camping Baztán (02/08 al 09/08)</p>
-                        <p class="text-xs text-slate-500">Reserva tu parcela o bungalow directamente en su <a href="https://www.campingbaztan.com" target="_blank" class="text-emerald-600 hover:underline">web oficial</a>.</p>
-                    </div>
-                </label>
-                <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition">
-                    <input type="checkbox" class="mt-1 w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500">
-                    <div class="text-sm">
-                        <p class="font-semibold text-slate-800">Entradas para las Cuevas de Zugarramurdi (Lunes 03/08)</p>
-                        <p class="text-xs text-slate-500">Imprescindible pase de mañana para evitar colas. <a href="https://www.turismozugarramurdi.com" target="_blank" class="text-emerald-600 hover:underline">Comprar aquí</a>.</p>
-                    </div>
-                </label>
-                <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition">
-                    <input type="checkbox" class="mt-1 w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500">
-                    <div class="text-sm">
-                        <p class="font-semibold text-slate-800">Entradas para Irrisarri Land (Martes 04/08)</p>
-                        <p class="text-xs text-slate-500">Elige la pulsera de actividades adecuada para la edad de las niñas. <a href="https://www.irrisarriland.es" target="_blank" class="text-emerald-600 hover:underline">Comprar entradas</a>.</p>
-                    </div>
-                </label>
-            </div>
-        </section>
 
-        <!-- SECTION: BUDGET TRACKER -->
-        <section id="presupuesto" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div class="flex items-center gap-3 mb-6 border-b pb-3">
-                <div class="p-2 bg-emerald-100 text-emerald-800 rounded-lg">
-                    <i data-lucide="wallet" class="w-6 h-6"></i>
-                </div>
-                <div>
-                    <h2 class="text-xl font-bold text-slate-900">Control de Presupuesto Estimado</h2>
-                    <p class="text-xs text-slate-500">Estimación para 2 adultos y 2 niños (comidas + actividades + carga EV)</p>
-                </div>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm">
-                    <thead>
-                        <tr class="border-b border-slate-200 text-slate-400 font-semibold">
-                            <th class="py-2">Día / Concepto</th>
-                            <th class="py-2">Actividades</th>
-                            <th class="py-2">Comidas / Cenas</th>
-                            <th class="py-2">Carga EV / Parking</th>
-                            <th class="py-2 text-right">Total Día</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-700">
-                        <tr>
-                            <td class="py-3 font-medium">Día 1: Llegada y Xorroxin</td>
-                            <td class="py-3">Gratuito</td>
-                            <td class="py-3">~80 €</td>
-                            <td class="py-3">5 € (Parking)</td>
-                            <td class="py-3 text-right font-semibold">85 €</td>
-                        </tr>
-                        <tr>
-                            <td class="py-3 font-medium">Día 2: Zugarramurdi y Bertiz</td>
-                            <td class="py-3">~25 €</td>
-                            <td class="py-3">~75 €</td>
-                            <td class="py-3">10 €</td>
-                            <td class="py-3 text-right font-semibold">110 €</td>
-                        </tr>
-                        <tr>
-                            <td class="py-3 font-medium">Día 3: Irrisarri Land</td>
-                            <td class="py-3">~60 €</td>
-                            <td class="py-3">~80 €</td>
-                            <td class="py-3">5 €</td>
-                            <td class="py-3 text-right font-semibold">145 €</td>
-                        </tr>
-                        <tr>
-                            <td class="py-3 font-medium">Día 4: Etxalar y Pozas</td>
-                            <td class="py-3">Gratuito</td>
-                            <td class="py-3">~85 €</td>
-                            <td class="py-3">5 €</td>
-                            <td class="py-3 text-right font-semibold">90 €</td>
-                        </tr>
-                        <tr>
-                            <td class="py-3 font-medium">Día 5: BKZ y Urdax</td>
-                            <td class="py-3">~45 €</td>
-                            <td class="py-3">~80 €</td>
-                            <td class="py-3">15 €</td>
-                            <td class="py-3 text-right font-semibold">140 €</td>
-                        </tr>
-                        <tr>
-                            <td class="py-3 font-medium">Día 6: Robles Milenarios</td>
-                            <td class="py-3">Gratuito</td>
-                            <td class="py-3">~100 €</td>
-                            <td class="py-3">20 €</td>
-                            <td class="py-3 text-right font-semibold">120 €</td>
-                        </tr>
-                        <tr>
-                            <td class="py-3 font-medium">Día 7: Despedida</td>
-                            <td class="py-3">Gratuito</td>
-                            <td class="py-3">~50 €</td>
-                            <td class="py-3">-</td>
-                            <td class="py-3 text-right font-semibold">50 €</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between items-center">
-                <span class="text-base font-bold text-slate-800">Presupuesto Total Estimado:</span>
-                <span class="text-2xl font-extrabold text-emerald-800">~740 €</span>
-            </div>
-        </section>
+            <strong id="grand-total">0 €</strong>
+        </div>
+    </section>
 
-    </main>
+    <!-- INFORMACIÓN FINAL -->
+    <section class="section">
+        <h2 class="section-title">
+            <span class="icon">🎒</span>
+            Consejos prácticos
+        </h2>
 
-    <footer class="bg-slate-900 text-slate-400 py-8 px-6 text-center text-xs border-t border-slate-800">
-        <p>© 2026 Guía de Viaje Familiar Valle de Baztán. Creado para unas vacaciones perfectas en Navarra.</p>
-    </footer>
+        <div class="grid grid-2">
+            <article class="info-card">
+                <h3>Senderos y zonas de baño</h3>
+                <ul class="small">
+                    <li>Llevar calzado de montaña con buena adherencia.</li>
+                    <li>Para el río: escarpines, toalla y ropa seca.</li>
+                    <li>
+                        No bañarse después de lluvias fuertes o con corriente,
+                        agua turbia o señalización de peligro.
+                    </li>
+                    <li>Las zonas fluviales pueden no tener socorrista.</li>
+                    <li>Llevar agua, gorra y protección solar.</li>
+                </ul>
+            </article>
 
-    <!-- Register Service Worker for PWA -->
-    <script>
-        lucide.createIcons();
+            <article class="info-card">
+                <h3>Coche eléctrico</h3>
+                <ul class="small">
+                    <li>Salir cada mañana con la batería alta.</li>
+                    <li>
+                        Comprobar los cargadores en la aplicación habitual
+                        antes de iniciar trayectos largos.
+                    </li>
+                    <li>
+                        No depender de un único cargador rural:
+                        consultar disponibilidad y tipo de conector.
+                    </li>
+                    <li>
+                        El viernes es el día con mayor distancia prevista.
+                    </li>
+                </ul>
+            </article>
+        </div>
 
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./service-worker.js')
-                    .then(reg => console.log('Service Worker registrado con éxito', reg))
-                    .catch(err => console.warn('Error al registrar Service Worker', err));
-            });
+        <div class="warning">
+            <strong>Horarios:</strong>
+            aunque se han seleccionado establecimientos y actividades
+            compatibles con el itinerario, conviene confirmar por teléfono
+            los horarios de agosto de 2026 y reservar los restaurantes
+            principales.
+        </div>
+    </section>
+
+</main>
+
+<a class="back-top" href="#top" aria-label="Volver arriba">↑</a>
+
+<footer>
+    <p>
+        Guía familiar del Valle de Baztán · Viaje del 2 al 8 de agosto de 2026
+    </p>
+    <p>
+        Los precios y horarios son orientativos. Confirmar siempre con el
+        establecimiento antes de desplazarse.
+    </p>
+</footer>
+
+<script>
+    const CAMPING_QUERY =
+        "Camping Baztan, Carretera de Francia s/n, 31714 Erratzu, Navarra";
+
+    const euro = new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 0
+    });
+
+    function mapsSearch(query) {
+        return "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(query);
+    }
+
+    function mapsDirections(origin, destination, waypoints = [], mode = "driving") {
+        const parameters = new URLSearchParams({
+            api: "1",
+            origin,
+            destination,
+            travelmode: mode
+        });
+
+        if (waypoints.length) {
+            parameters.set("waypoints", waypoints.join("|"));
         }
-    </script>
+
+        return "https://www.google.com/maps/dir/?" + parameters.toString();
+    }
+
+    function mapsEmbed(query) {
+        return "https://www.google.com/maps?q=" +
+            encodeURIComponent(query) +
+            "&output=embed";
+    }
+
+    const days = [
+        {
+            id: "day1",
+            number: 1,
+            date: "Domingo 02/08/2026",
+            shortDate: "Dom 02",
+            title: "Llegada, descanso y Cascada de Xorroxin",
+            budget: {
+                activities: 0,
+                meals: 84,
+                transport: 6
+            },
+            schedule: [
+                {
+                    time: "12:00–13:00",
+                    title: "Llegada e instalación en Camping Baztán",
+                    note: "Dejar el equipaje y reconocer las instalaciones."
+                },
+                {
+                    time: "13:00–14:30",
+                    title: "Almuerzo tranquilo",
+                    note: "Opción principal: restaurante del propio camping."
+                },
+                {
+                    time: "14:30–16:45",
+                    title: "Descanso y piscina",
+                    note: "Evitar actividad física durante las horas centrales."
+                },
+                {
+                    time: "16:45–19:45",
+                    title: "Ruta de Xorroxin",
+                    note:
+                        "Salida desde el aparcamiento habilitado de Erratzu. " +
+                        "No intentar aparcar en la carretera de Gorostapolo."
+                },
+                {
+                    time: "20:30",
+                    title: "Cena",
+                    note: "Cena sencilla en el camping o desplazamiento a Elizondo."
+                }
+            ],
+            activities: [
+                {
+                    icon: "💧",
+                    name: "Cascada de Xorroxin",
+                    description:
+                        "Sendero familiar entre Erratzu, Gorostapolo y la " +
+                        "cascada. La ruta completa ronda los 6 km y presenta " +
+                        "tramos húmedos y resbaladizos.",
+                    address:
+                        "Inicio recomendado: aparcamiento habilitado de Erratzu, " +
+                        "31714 Erratzu, Navarra",
+                    query:
+                        "Aparcamiento Cascada de Xorroxin Erratzu Navarra",
+                    booking:
+                        "https://baztanturismo.eus/es/reservas/",
+                    bookingLabel: "Reservar aparcamiento",
+                    warning:
+                        "En temporada alta es necesario reservar plaza de " +
+                        "aparcamiento. No se debe subir en coche a Gorostapolo."
+                }
+            ],
+            restaurants: [
+                {
+                    tag: "Almuerzo principal",
+                    name: "Restaurante Camping Baztán",
+                    description:
+                        "La opción más cómoda para el día de llegada: platos " +
+                        "sencillos y ambiente familiar.",
+                    address:
+                        "Carretera de Francia, s/n, 31714 Erratzu, Navarra",
+                    price: "15–23 € por persona",
+                    query: CAMPING_QUERY,
+                    note: "Confirmar servicio y reservar en recepción."
+                },
+                {
+                    tag: "Cena / alternativa",
+                    name: "Restaurante Santxotena",
+                    description:
+                        "Cocina tradicional del Baztán y platos de producto local.",
+                    address:
+                        "Pedro de Axular, s/n, 31700 Elizondo, Navarra",
+                    price: "25–38 € por persona",
+                    query:
+                        "Restaurante Santxotena Pedro de Axular Elizondo Navarra",
+                    note: "Reservar y confirmar horario de cena."
+                },
+                {
+                    tag: "Cena familiar",
+                    name: "Sidrería Elizondo",
+                    description:
+                        "Sidrería y restaurante con opciones para compartir.",
+                    address:
+                        "Calle Santiago, 75, 31700 Elizondo, Navarra",
+                    price: "20–32 € por persona",
+                    query:
+                        "Sidreria Elizondo Calle Santiago 75 Navarra",
+                    note: "Confirmar disponibilidad de mesa."
+                }
+            ],
+            ev:
+                "Trayecto local. No hace falta cargar si se llega al camping " +
+                "con una autonomía razonable.",
+            route: {
+                origin: CAMPING_QUERY,
+                destination: CAMPING_QUERY,
+                waypoints: [
+                    "Aparcamiento Cascada de Xorroxin Erratzu Navarra"
+                ]
+            }
+        },
+
+        {
+            id: "day2",
+            number: 2,
+            date: "Lunes 03/08/2026",
+            shortDate: "Lun 03",
+            title: "Cuevas de Zugarramurdi y Señorío de Bertiz",
+            budget: {
+                activities: 24,
+                meals: 108,
+                transport: 8
+            },
+            schedule: [
+                {
+                    time: "08:45–09:30",
+                    title: "Salida hacia Zugarramurdi",
+                    note:
+                        "Salir con margen suficiente para aparcar y llegar " +
+                        "a la hora reservada."
+                },
+                {
+                    time: "Hora reservada",
+                    title: "Cuevas de Zugarramurdi",
+                    note:
+                        "Las entradas ya están compradas y esta actividad " +
+                        "queda confirmada para el lunes."
+                },
+                {
+                    time: "12:45–14:15",
+                    title: "Almuerzo en Zugarramurdi",
+                    note:
+                        "Muga Gabe o Graxiana son las opciones prioritarias " +
+                        "para el lunes. Reservar."
+                },
+                {
+                    time: "14:15–15:00",
+                    title: "Traslado hacia Bertiz",
+                    note: "Trayecto tranquilo por carreteras del Baztan-Bidasoa."
+                },
+                {
+                    time: "15:00–17:45",
+                    title: "Señorío de Bertiz",
+                    note:
+                        "Merendero, área infantil y paseo sombreado. Consultar " +
+                        "en la entrada el horario del jardín histórico."
+                },
+                {
+                    time: "20:30",
+                    title: "Cena en Elizondo o en el camping",
+                    note: "Reservar si se elige Santxotena."
+                }
+            ],
+            activities: [
+                {
+                    icon: "🧙‍♀️",
+                    name: "Cuevas de Zugarramurdi",
+                    description:
+                        "Gran cavidad natural vinculada a la historia y a las " +
+                        "leyendas de Zugarramurdi. Visita apta para hacer con " +
+                        "niñas, usando calzado que no resbale.",
+                    address:
+                        "Beitikokarrika, s/n, 31710 Zugarramurdi, Navarra",
+                    query:
+                        "Cuevas de Zugarramurdi Beitikokarrika Navarra",
+                    booking:
+                        "https://www.turismozugarramurdi.com/",
+                    bookingLabel: "Web oficial",
+                    warning:
+                        "Entradas ya compradas. Revisar la hora exacta indicada " +
+                        "en la confirmación."
+                },
+                {
+                    icon: "🌳",
+                    name: "Parque Natural Señorío de Bertiz",
+                    description:
+                        "Área de acogida, senderos forestales, merendero, zona " +
+                        "infantil y jardín histórico-artístico.",
+                    address:
+                        "Acceso por Oronoz-Mugairi / Oieregi, Navarra",
+                    query:
+                        "Parque Natural Señorío de Bertiz acceso Oronoz Navarra",
+                    booking:
+                        "https://www.visitnavarra.es/es/bertiz/",
+                    bookingLabel: "Información oficial",
+                    warning:
+                        "El acceso general al entorno y los horarios del jardín " +
+                        "no son necesariamente iguales. Consultar al llegar."
+                }
+            ],
+            restaurants: [
+                {
+                    tag: "Almuerzo recomendado",
+                    name: "Muga Gabe",
+                    description:
+                        "Menús y cocina tradicional con opciones adecuadas " +
+                        "para compartir en familia.",
+                    address:
+                        "Calle Lapiztegia, 1, 31710 Zugarramurdi, Navarra",
+                    price: "25–35 € por persona",
+                    query:
+                        "Muga Gabe Calle Lapiztegia 1 Zugarramurdi",
+                    note:
+                        "El establecimiento publica servicio de comidas los " +
+                        "lunes. Reservar previamente."
+                },
+                {
+                    tag: "Almuerzo alternativo",
+                    name: "Restaurante Graxiana",
+                    description:
+                        "Restaurante con jardín y terraza, a poca distancia de " +
+                        "las cuevas.",
+                    address:
+                        "Calle Lapiztegia, s/n, 31710 Zugarramurdi, Navarra",
+                    price: "18–28 € por persona",
+                    query:
+                        "Restaurante Graxiana Zugarramurdi Navarra",
+                    note:
+                        "Sirve comidas y no cenas. Confirmar mesa para el lunes."
+                },
+                {
+                    tag: "Cena",
+                    name: "Restaurante Santxotena",
+                    description:
+                        "Cocina tradicional en Elizondo, de regreso hacia Erratzu.",
+                    address:
+                        "Pedro de Axular, s/n, 31700 Elizondo, Navarra",
+                    price: "25–38 € por persona",
+                    query:
+                        "Restaurante Santxotena Elizondo Navarra",
+                    note: "Confirmar horario y reservar."
+                }
+            ],
+            ev:
+                "Recorrido moderado. No debería ser necesario cargar, pero " +
+                "Elizondo u Oronoz-Mugairi son buenos puntos para revisar " +
+                "cargadores disponibles antes de regresar.",
+            route: {
+                origin: CAMPING_QUERY,
+                destination: CAMPING_QUERY,
+                waypoints: [
+                    "Cuevas de Zugarramurdi Navarra",
+                    "Muga Gabe Zugarramurdi",
+                    "Parque Natural Señorío de Bertiz acceso Oronoz Navarra",
+                    "Restaurante Santxotena Elizondo Navarra"
+                ]
+            }
+        },
+
+        {
+            id: "day3",
+            number: 3,
+            date: "Martes 04/08/2026",
+            shortDate: "Mar 04",
+            title: "Fauna en Etxalar, Palomeras y baño en el río",
+            budget: {
+                activities: 0,
+                meals: 102,
+                transport: 8
+            },
+            schedule: [
+                {
+                    time: "09:00–09:50",
+                    title: "Salida hacia Etxalar",
+                    note:
+                        "Tomar la ruta indicada por Google Maps y evitar " +
+                        "carreteras secundarias no recomendadas."
+                },
+                {
+                    time: "10:00–12:15",
+                    title: "Entorno de las Palomeras y Alto de Lizarieta",
+                    note:
+                        "Paseo autoguiado, miradores y observación de aves " +
+                        "con prismáticos."
+                },
+                {
+                    time: "12:30–14:00",
+                    title: "Almuerzo en Etxalar",
+                    note: "Herriko Ostatua es la primera opción."
+                },
+                {
+                    time: "14:00–15:00",
+                    title: "Traslado a Oronoz-Mugairi",
+                    note: "Desplazamiento hacia la zona de Bertiz y del río."
+                },
+                {
+                    time: "15:00–17:45",
+                    title: "Descanso junto al río",
+                    note:
+                        "Baño solo si las condiciones son seguras. Alternativa: " +
+                        "merendero y juegos del área de acogida de Bertiz."
+                },
+                {
+                    time: "18:00–19:00",
+                    title: "Regreso al camping",
+                    note: "Ducha, piscina y descanso."
+                },
+                {
+                    time: "20:30",
+                    title: "Cena",
+                    note: "Camping o Elizondo, según el cansancio."
+                }
+            ],
+            activities: [
+                {
+                    icon: "🦅",
+                    name: "Palomeras de Etxalar y Alto de Lizarieta",
+                    description:
+                        "Entorno fronterizo con vistas amplias y posibilidades " +
+                        "de observar aves. La captura tradicional de palomas " +
+                        "tiene lugar en otoño, por lo que en agosto la visita " +
+                        "es paisajística y cultural.",
+                    address:
+                        "Alto de Lizarieta, 31760 Etxalar, Navarra",
+                    query:
+                        "Palomeras de Etxalar Alto de Lizarieta Navarra",
+                    booking:
+                        "https://www.etxalar.eus/es/palomeras/",
+                    bookingLabel: "Información de Etxalar",
+                    warning:
+                        "Las visitas guiadas regulares a las palomeras no se " +
+                        "realizan el martes de agosto. Plan previsto como paseo " +
+                        "autoguiado."
+                },
+                {
+                    icon: "🏞️",
+                    name: "Oronoz-Mugairi y entorno del río",
+                    description:
+                        "Parada de descanso junto al entorno fluvial y el acceso " +
+                        "al Señorío de Bertiz. Elegir únicamente una zona " +
+                        "claramente accesible y sin corriente fuerte.",
+                    address:
+                        "Oronoz-Mugairi, 31720 Navarra",
+                    query:
+                        "Oronoz Mugairi Navarra río área recreativa",
+                    booking: "",
+                    bookingLabel: "",
+                    warning:
+                        "No se garantiza socorrista. Evitar el baño tras lluvias, " +
+                        "con corriente, agua turbia o señalización de peligro."
+                }
+            ],
+            restaurants: [
+                {
+                    tag: "Almuerzo recomendado",
+                    name: "Herriko Ostatua Etxalar",
+                    description:
+                        "Bar-restaurante local con ambiente informal.",
+                    address:
+                        "Anduetzeta, 15, 31760 Etxalar, Navarra",
+                    price: "15–25 € por persona",
+                    query:
+                        "Herriko Ostatua Anduetzeta 15 Etxalar Navarra",
+                    note: "Confirmar que sirve comidas el martes."
+                },
+                {
+                    tag: "Almuerzo alternativo",
+                    name: "Elutsa Ostatua",
+                    description:
+                        "Opción local en el centro de Etxalar.",
+                    address:
+                        "Anduetzeta, 13, 31760 Etxalar, Navarra",
+                    price: "15–25 € por persona",
+                    query:
+                        "Elutsa Ostatua Anduetzeta 13 Etxalar Navarra",
+                    note: "Llamar para consultar menú y reservar."
+                },
+                {
+                    tag: "Alternativa con parking",
+                    name: "Venta de Etxalar",
+                    description:
+                        "Restaurante junto a la N-121-A, práctico para familias " +
+                        "que prefieran aparcamiento sencillo.",
+                    address:
+                        "N-121-A, km 60, 31760 Etxalar, Navarra",
+                    price: "20–32 € por persona",
+                    query:
+                        "Venta de Etxalar N-121-A km 60 Navarra",
+                    note: "Confirmar el horario del martes."
+                },
+                {
+                    tag: "Cena",
+                    name: "Sidrería Elizondo",
+                    description:
+                        "Opción de cena en el trayecto de regreso.",
+                    address:
+                        "Calle Santiago, 75, 31700 Elizondo, Navarra",
+                    price: "20–32 € por persona",
+                    query:
+                        "Sidreria Elizondo Calle Santiago 75 Navarra",
+                    note: "Reservar si se desea cenar en mesa."
+                }
+            ],
+            ev:
+                "Recorrido aproximado moderado. No se prevé carga imprescindible. " +
+                "Comprobar la autonomía al pasar por Oronoz-Mugairi.",
+            route: {
+                origin: CAMPING_QUERY,
+                destination: CAMPING_QUERY,
+                waypoints: [
+                    "Palomeras de Etxalar Alto de Lizarieta Navarra",
+                    "Herriko Ostatua Etxalar Navarra",
+                    "Oronoz Mugairi Navarra",
+                    "Sidreria Elizondo Navarra"
+                ]
+            }
+        },
+
+        {
+            id: "day4",
+            number: 4,
+            date: "Miércoles 05/08/2026",
+            shortDate: "Mié 05",
+            title: "Día de aventura en IrriSarri Land",
+            budget: {
+                activities: 184,
+                meals: 98,
+                transport: 8
+            },
+            schedule: [
+                {
+                    time: "08:45–09:40",
+                    title: "Salida hacia Igantzi",
+                    note:
+                        "La duración depende de la ruta y del tráfico de verano. " +
+                        "Salir con margen."
+                },
+                {
+                    time: "09:40–10:00",
+                    title: "Aparcamiento y acceso",
+                    note:
+                        "Presentar entradas o localizador y consultar las " +
+                        "limitaciones de altura y edad."
+                },
+                {
+                    time: "10:00–13:00",
+                    title: "Tirolinas y arborismo",
+                    note:
+                        "Realizar primero las actividades más demandadas y las " +
+                        "que requieran franja horaria."
+                },
+                {
+                    time: "13:00–14:15",
+                    title: "Almuerzo en Jolastoki Taberna",
+                    note:
+                        "Comida sencilla dentro del parque para evitar desplazamientos."
+                },
+                {
+                    time: "14:15–16:00",
+                    title: "Jolastoki y descanso",
+                    note:
+                        "Zona cubierta, ideal para evitar el calor o la lluvia."
+                },
+                {
+                    time: "16:00–18:00",
+                    title: "Puente tibetano y rutas de naturaleza",
+                    note:
+                        "Adaptar el final de la jornada al cansancio de las niñas."
+                },
+                {
+                    time: "18:00–19:00",
+                    title: "Regreso al Camping Baztán",
+                    note: "Tarde y cena relajadas."
+                }
+            ],
+            activities: [
+                {
+                    icon: "🧗‍♀️",
+                    name: "IrriSarri Land",
+                    description:
+                        "Parque de naturaleza y aventura con tirolinas, " +
+                        "arborismo, circuito aéreo, puente tibetano, rutas y " +
+                        "zona de juegos cubierta.",
+                    address:
+                        "Irisarri auzoa, 1, 31790 Igantzi, Navarra",
+                    query:
+                        "IrriSarri Land Irisarri auzoa 1 Igantzi Navarra",
+                    booking:
+                        "https://reservas.irrisarriland.com/",
+                    bookingLabel: "Comprar entradas",
+                    warning:
+                        "Programado para el miércoles 5. Antes de pagar, confirmar " +
+                        "que la entrada muestra expresamente el 05/08/2026 y " +
+                        "revisar las condiciones de cada actividad."
+                }
+            ],
+            restaurants: [
+                {
+                    tag: "Almuerzo principal",
+                    name: "Jolastoki Taberna",
+                    description:
+                        "Restaurante informal dentro del parque, con ensaladas, " +
+                        "bocadillos, pintxos y platos combinados.",
+                    address:
+                        "IrriSarri Land, Irisarri auzoa, 1, 31790 Igantzi",
+                    price: "15–25 € por persona",
+                    query:
+                        "Jolastoki Taberna Irrisarri Land Igantzi Navarra",
+                    note:
+                        "Las comidas se anuncian a partir de las 13:00. Reservar."
+                },
+                {
+                    tag: "Alternativa especial",
+                    name: "Restaurante Palacio de Yrisarri",
+                    description:
+                        "Restaurante panorámico de cocina tradicional con un " +
+                        "enfoque más elaborado.",
+                    address:
+                        "IrriSarri Land, Irisarri auzoa, 1, 31790 Igantzi",
+                    price: "30–48 € por persona",
+                    query:
+                        "Restaurante Palacio de Yrisarri Igantzi Navarra",
+                    note:
+                        "La reserva previa es necesaria."
+                },
+                {
+                    tag: "Cena al regresar",
+                    name: "Restaurante Camping Baztán",
+                    description:
+                        "La opción más cómoda después de un día de arborismo " +
+                        "y tirolinas.",
+                    address:
+                        "Carretera de Francia, s/n, 31714 Erratzu, Navarra",
+                    price: "15–23 € por persona",
+                    query: CAMPING_QUERY,
+                    note: "Confirmar mesa en recepción por la mañana."
+                }
+            ],
+            ev:
+                "Trayecto de ida y vuelta asumible con holgura. Salir con batería " +
+                "alta y no depender de cargar dentro del parque.",
+            route: {
+                origin: CAMPING_QUERY,
+                destination: CAMPING_QUERY,
+                waypoints: [
+                    "IrriSarri Land Igantzi Navarra",
+                    "Jolastoki Taberna Irrisarri Land"
+                ]
+            }
+        },
+
+        {
+            id: "day5",
+            number: 5,
+            date: "Jueves 06/08/2026",
+            shortDate: "Jue 06",
+            title: "Bertiz Abentura Park y Cuevas de Urdax",
+            budget: {
+                activities: 70,
+                meals: 100,
+                transport: 10
+            },
+            schedule: [
+                {
+                    time: "09:00–09:40",
+                    title: "Salida hacia Narbarte",
+                    note: "Llegar con antelación a la hora reservada."
+                },
+                {
+                    time: "10:00–12:30",
+                    title: "Arborismo en Bertiz Abentura Park",
+                    note:
+                        "Circuitos con distintos niveles. Elegir según edad, " +
+                        "altura y confianza de cada niña."
+                },
+                {
+                    time: "12:45–14:00",
+                    title: "Almuerzo ligero",
+                    note:
+                        "Narbarte Herriko Ostatu es la opción más próxima."
+                },
+                {
+                    time: "14:00–15:00",
+                    title: "Traslado a Urdazubi/Urdax",
+                    note: "Llegar con margen a la visita reservada."
+                },
+                {
+                    time: "15:30–16:30",
+                    title: "Cuevas de Ikaburu",
+                    note:
+                        "Visita guiada. Llevar una prenda ligera para el interior."
+                },
+                {
+                    time: "16:30–18:00",
+                    title: "Paseo corto por Urdax",
+                    note:
+                        "Monasterio, río o merienda. Sin añadir otra visita larga."
+                },
+                {
+                    time: "18:00–19:00",
+                    title: "Regreso al camping",
+                    note: "Cena sencilla y descanso."
+                }
+            ],
+            activities: [
+                {
+                    icon: "🌲",
+                    name: "Bertiz Abentura Park · BKZ",
+                    description:
+                        "Parque de arborismo con circuitos entre árboles, juegos " +
+                        "en altura y tirolinas para distintos niveles.",
+                    address:
+                        "Narbarte, Bertizarana, 31793 Navarra",
+                    query:
+                        "Bertiz Abentura Park BKZ Narbarte Navarra",
+                    booking:
+                        "https://www.navarraaventura.com/bertiz-abentura-park/",
+                    bookingLabel: "Reservar arborismo",
+                    warning:
+                        "La reserva anticipada está recomendada. Confirmar " +
+                        "requisitos de altura, edad, ropa y calzado."
+                },
+                {
+                    icon: "🦇",
+                    name: "Cuevas de Ikaburu · Urdax",
+                    description:
+                        "Cueva con visita guiada, formaciones geológicas y río " +
+                        "subterráneo. Actividad tranquila después del arborismo.",
+                    address:
+                        "Barrio Leorlas, s/n, 31711 Urdazubi/Urdax, Navarra",
+                    query:
+                        "Cuevas de Urdax Ikaburu Barrio Leorlas Navarra",
+                    booking:
+                        "https://cuevasurdax.com/",
+                    bookingLabel: "Reservar cuevas",
+                    warning:
+                        "Reservar una hora compatible con el traslado desde " +
+                        "Narbarte. En verano se recomienda compra anticipada."
+                }
+            ],
+            restaurants: [
+                {
+                    tag: "Almuerzo cercano",
+                    name: "Narbarte Herriko Ostatu",
+                    description:
+                        "Bar-restaurante local adecuado para un almuerzo " +
+                        "sencillo después del arborismo.",
+                    address:
+                        "Narbarte, 31793 Bertizarana, Navarra",
+                    price: "15–24 € por persona",
+                    query:
+                        "Narbarte Herriko Ostatu Navarra",
+                    note: "Confirmar servicio de comidas y reservar."
+                },
+                {
+                    tag: "Merienda / cena temprana",
+                    name: "Asador Montxo",
+                    description:
+                        "Asador familiar con pintxos, bocadillos, raciones y " +
+                        "platos de cocina tradicional.",
+                    address:
+                        "Axular Karrika, 11, 31711 Urdax, Navarra",
+                    price: "20–35 € por persona",
+                    query:
+                        "Asador Montxo Axular Karrika 11 Urdax Navarra",
+                    note:
+                        "El jueves publica apertura hasta las 21:00. Confirmar."
+                },
+                {
+                    tag: "Cena al regresar",
+                    name: "Restaurante Camping Baztán",
+                    description:
+                        "Alternativa práctica para no prolongar el día.",
+                    address:
+                        "Carretera de Francia, s/n, 31714 Erratzu, Navarra",
+                    price: "15–23 € por persona",
+                    query: CAMPING_QUERY,
+                    note: "Reservar en recepción."
+                }
+            ],
+            ev:
+                "Recorrido moderado. Con batería alta no debería requerir carga. " +
+                "Revisar autonomía antes de salir de Urdax.",
+            route: {
+                origin: CAMPING_QUERY,
+                destination: CAMPING_QUERY,
+                waypoints: [
+                    "Bertiz Abentura Park BKZ Narbarte Navarra",
+                    "Narbarte Herriko Ostatu Navarra",
+                    "Cuevas de Urdax Ikaburu Navarra",
+                    "Asador Montxo Urdax Navarra"
+                ]
+            }
+        },
+
+        {
+            id: "day6",
+            number: 6,
+            date: "Viernes 07/08/2026",
+            shortDate: "Vie 07",
+            title: "Robledal de Etxarri-Aranatz y tarde relajada",
+            budget: {
+                activities: 0,
+                meals: 125,
+                transport: 20
+            },
+            schedule: [
+                {
+                    time: "08:30–10:00",
+                    title: "Trayecto a Etxarri-Aranatz",
+                    note:
+                        "Es el desplazamiento más largo de la semana. Salir " +
+                        "con la batería alta."
+                },
+                {
+                    time: "10:00–12:30",
+                    title: "Paseo por el robledal",
+                    note:
+                        "Ruta sencilla desde el entorno del Camping Etxarri. " +
+                        "Confirmar la variante más corta en recepción."
+                },
+                {
+                    time: "13:00–14:30",
+                    title: "Almuerzo",
+                    note:
+                        "Borda Jatetxea o el restaurante del Camping Etxarri."
+                },
+                {
+                    time: "14:30–16:00",
+                    title: "Regreso hacia Erratzu",
+                    note:
+                        "Parada de carga únicamente si la autonomía lo aconseja."
+                },
+                {
+                    time: "16:00–19:00",
+                    title: "Piscina y descanso en Camping Baztán",
+                    note: "Tarde libre sin más desplazamientos."
+                },
+                {
+                    time: "20:30",
+                    title: "Cena en Elizondo",
+                    note: "Cena especial, pero sin alargar demasiado la noche."
+                }
+            ],
+            activities: [
+                {
+                    icon: "🌳",
+                    name: "Robledal de Etxarri-Aranatz",
+                    description:
+                        "Paseo forestal por el entorno del Camping Etxarri. " +
+                        "Hay diferentes recorridos; para mantener un ritmo " +
+                        "relajado conviene escoger una variante de unos 5 km.",
+                    address:
+                        "Paraje Danbolintxulo, s/n, 31820 Etxarri-Aranatz, Navarra",
+                    query:
+                        "Camping Etxarri Danbolintxulo Etxarri Aranatz",
+                    booking:
+                        "https://campingetxarri.com/",
+                    bookingLabel: "Información del camping",
+                    warning:
+                        "Preguntar en recepción por el estado del sendero y la " +
+                        "variante familiar más adecuada."
+                }
+            ],
+            restaurants: [
+                {
+                    tag: "Almuerzo cómodo",
+                    name: "Restaurante Camping Etxarri",
+                    description:
+                        "Platos combinados, bocadillos, hamburguesas, pizzas y " +
+                        "cocina con productos de la zona.",
+                    address:
+                        "Danbolintxulo, s/n, 31820 Etxarri-Aranatz, Navarra",
+                    price: "15–25 € por persona",
+                    query:
+                        "Restaurante Camping Etxarri Etxarri Aranatz Navarra",
+                    note: "Reservar y confirmar servicio del viernes."
+                },
+                {
+                    tag: "Almuerzo recomendado",
+                    name: "Borda Jatetxea",
+                    description:
+                        "Restaurante familiar con cocina vasco-navarra y opciones " +
+                        "para niñas.",
+                    address:
+                        "Arluzepe Kalea, 11, 31820 Etxarri-Aranatz, Navarra",
+                    price: "25–40 € por persona",
+                    query:
+                        "Borda Jatetxea Arluzepe 11 Etxarri Aranatz",
+                    note: "Reservar; el servicio de comida es limitado en horario."
+                },
+                {
+                    tag: "Alternativa informal",
+                    name: "Leku Ona Taberna",
+                    description:
+                        "Bar local para pintxos, bocadillos o una comida más informal.",
+                    address:
+                        "Kale Nagusia, 23, 31820 Etxarri-Aranatz, Navarra",
+                    price: "12–23 € por persona",
+                    query:
+                        "Leku Ona Taberna Kale Nagusia 23 Etxarri Aranatz",
+                    note: "Confirmar disponibilidad de cocina."
+                },
+                {
+                    tag: "Cena especial",
+                    name: "Restaurante Santxotena",
+                    description:
+                        "Cocina tradicional del Baztán para la última cena " +
+                        "completa del viaje.",
+                    address:
+                        "Pedro de Axular, s/n, 31700 Elizondo, Navarra",
+                    price: "25–38 € por persona",
+                    query:
+                        "Restaurante Santxotena Elizondo Navarra",
+                    note: "Reservar con antelación."
+                }
+            ],
+            ev:
+                "Día de mayor kilometraje. Salir con batería alta. Antes de " +
+                "regresar, comprobar cargadores en Etxarri-Aranatz, Alsasua, " +
+                "Pamplona o en la ruta elegida. No depender de un único punto.",
+            route: {
+                origin: CAMPING_QUERY,
+                destination: CAMPING_QUERY,
+                waypoints: [
+                    "Camping Etxarri Etxarri Aranatz Navarra",
+                    "Borda Jatetxea Etxarri Aranatz",
+                    "Restaurante Santxotena Elizondo Navarra"
+                ]
+            }
+        },
+
+        {
+            id: "day7",
+            number: 7,
+            date: "Sábado 08/08/2026",
+            shortDate: "Sáb 08",
+            title: "Elizondo, chocolate y despedida del valle",
+            budget: {
+                activities: 0,
+                meals: 77,
+                transport: 8
+            },
+            schedule: [
+                {
+                    time: "09:30–10:00",
+                    title: "Salida tranquila hacia Elizondo",
+                    note: "Día ligero, sin prisas."
+                },
+                {
+                    time: "10:00–12:15",
+                    title: "Paseo por Elizondo",
+                    note:
+                        "Puentes, río, calles del centro y pequeñas tiendas."
+                },
+                {
+                    time: "12:15–12:45",
+                    title: "Pastelería Malkorra",
+                    note:
+                        "Compra de chocolate Urrakin Egiña y productos para " +
+                        "llevar."
+                },
+                {
+                    time: "13:00–14:30",
+                    title: "Almuerzo de despedida",
+                    note:
+                        "Santxotena, Sidrería Elizondo o Bar Juli."
+                },
+                {
+                    time: "15:00–18:30",
+                    title: "Tarde libre en Camping Baztán",
+                    note:
+                        "Piscina, juegos, equipaje y descanso."
+                },
+                {
+                    time: "20:30",
+                    title: "Cena ligera",
+                    note:
+                        "Camping, Erratzu o aprovechamiento de compras locales."
+                }
+            ],
+            activities: [
+                {
+                    icon: "🏘️",
+                    name: "Paseo por Elizondo",
+                    description:
+                        "Recorrido tranquilo por la localidad principal del " +
+                        "valle, junto al río Baztán y el barrio de Txokoto.",
+                    address:
+                        "Plaza de los Fueros, 31700 Elizondo, Navarra",
+                    query:
+                        "Plaza de los Fueros Elizondo Navarra",
+                    booking: "",
+                    bookingLabel: "",
+                    warning:
+                        "En sábado puede haber más visitantes. Llegar por la mañana."
+                },
+                {
+                    icon: "🍫",
+                    name: "Pastelería Malkorra",
+                    description:
+                        "Pastelería artesanal centenaria conocida especialmente " +
+                        "por el chocolate con avellanas Urrakin Egiña.",
+                    address:
+                        "Calle Santiago, 17, 31700 Elizondo, Navarra",
+                    query:
+                        "Pasteleria Malkorra Calle Santiago 17 Elizondo",
+                    booking:
+                        "https://www.malkorra.com/",
+                    bookingLabel: "Web de Malkorra",
+                    warning:
+                        "Confirmar el horario del sábado antes de acudir."
+                }
+            ],
+            restaurants: [
+                {
+                    tag: "Almuerzo recomendado",
+                    name: "Restaurante Santxotena",
+                    description:
+                        "Cocina tradicional y producto local en un ambiente " +
+                        "adecuado para una comida de despedida.",
+                    address:
+                        "Pedro de Axular, s/n, 31700 Elizondo, Navarra",
+                    price: "25–38 € por persona",
+                    query:
+                        "Restaurante Santxotena Elizondo Navarra",
+                    note: "Reservar con antelación."
+                },
+                {
+                    tag: "Alternativa familiar",
+                    name: "Sidrería Elizondo",
+                    description:
+                        "Platos para compartir, carnes y cocina de sidrería.",
+                    address:
+                        "Calle Santiago, 75, 31700 Elizondo, Navarra",
+                    price: "20–32 € por persona",
+                    query:
+                        "Sidreria Elizondo Calle Santiago 75 Navarra",
+                    note: "Confirmar mesa y horario."
+                },
+                {
+                    tag: "Alternativa informal",
+                    name: "Bar Juli",
+                    description:
+                        "Comida casera y formato informal en Elizondo.",
+                    address:
+                        "Elizondo, 31700 Navarra",
+                    price: "15–25 € por persona",
+                    query:
+                        "Bar Juli Elizondo Navarra",
+                    note:
+                        "Utilizar Google Maps para confirmar el portal exacto " +
+                        "y llamar antes de acudir."
+                }
+            ],
+            ev:
+                "Trayecto local. Si el viaje de regreso es al día siguiente, " +
+                "aprovechar la tarde para dejar la batería preparada.",
+            route: {
+                origin: CAMPING_QUERY,
+                destination: CAMPING_QUERY,
+                waypoints: [
+                    "Plaza de los Fueros Elizondo Navarra",
+                    "Pasteleria Malkorra Calle Santiago 17 Elizondo",
+                    "Restaurante Santxotena Elizondo Navarra"
+                ]
+            }
+        }
+    ];
+
+    const reservations = [
+        {
+            day: "General",
+            items: [
+                {
+                    id: "camping",
+                    label:
+                        "Confirmar alojamiento y condiciones de entrada/salida " +
+                        "en Camping Baztán.",
+                    url: "https://www.campingbaztan.com"
+                },
+                {
+                    id: "xorroxin-parking",
+                    label:
+                        "Reservar el aparcamiento de Xorroxin para el domingo 2.",
+                    url: "https://baztanturismo.eus/es/reservas/"
+                }
+            ]
+        },
+        {
+            day: "Lunes 03/08",
+            items: [
+                {
+                    id: "zugarramurdi",
+                    label:
+                        "Cuevas de Zugarramurdi — entradas ya compradas. " +
+                        "Comprobar la hora del pase.",
+                    url: "https://www.turismozugarramurdi.com/"
+                },
+                {
+                    id: "restaurant-monday",
+                    label:
+                        "Reservar Muga Gabe o Graxiana para el almuerzo del lunes.",
+                    url: mapsSearch("Muga Gabe Zugarramurdi")
+                }
+            ]
+        },
+        {
+            day: "Martes 04/08",
+            items: [
+                {
+                    id: "etxalar-food",
+                    label:
+                        "Confirmar restaurante en Etxalar: Herriko Ostatua, " +
+                        "Elutsa o Venta de Etxalar.",
+                    url: mapsSearch("Herriko Ostatua Etxalar Navarra")
+                }
+            ]
+        },
+        {
+            day: "Miércoles 05/08",
+            items: [
+                {
+                    id: "irrisarri",
+                    label:
+                        "Comprar entradas de IrriSarri Land para el miércoles " +
+                        "05/08/2026.",
+                    url: "https://reservas.irrisarriland.com/"
+                },
+                {
+                    id: "irrisarri-food",
+                    label:
+                        "Reservar Jolastoki Taberna o Restaurante Palacio de Yrisarri.",
+                    url:
+                        "https://www.irrisarriland.com/el-parque/restaurantes/"
+                }
+            ]
+        },
+        {
+            day: "Jueves 06/08",
+            items: [
+                {
+                    id: "bkz",
+                    label:
+                        "Reservar arborismo en Bertiz Abentura Park.",
+                    url:
+                        "https://www.navarraaventura.com/bertiz-abentura-park/"
+                },
+                {
+                    id: "urdax",
+                    label:
+                        "Reservar una visita de tarde en las Cuevas de Urdax.",
+                    url: "https://cuevasurdax.com/"
+                }
+            ]
+        },
+        {
+            day: "Viernes 07/08",
+            items: [
+                {
+                    id: "etxarri-food",
+                    label:
+                        "Reservar almuerzo en Borda Jatetxea o Camping Etxarri.",
+                    url: mapsSearch("Borda Jatetxea Etxarri Aranatz")
+                },
+                {
+                    id: "farewell-dinner",
+                    label:
+                        "Reservar la cena en Santxotena si se mantiene " +
+                        "como cena especial.",
+                    url: mapsSearch("Restaurante Santxotena Elizondo")
+                }
+            ]
+        },
+        {
+            day: "Sábado 08/08",
+            items: [
+                {
+                    id: "saturday-lunch",
+                    label:
+                        "Reservar el almuerzo de despedida en Elizondo.",
+                    url: mapsSearch("Restaurante Santxotena Elizondo")
+                }
+            ]
+        }
+    ];
+
+    function renderTimeline(schedule) {
+        return `
+            <h4 class="subheading">Cronograma</h4>
+            <div class="timeline">
+                ${schedule.map(item => `
+                    <div class="timeline-item">
+                        <div class="timeline-time">${item.time}</div>
+                        <div class="timeline-title">${item.title}</div>
+                        <div class="timeline-note">${item.note}</div>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    }
+
+    function renderActivity(activity) {
+        return `
+            <article class="activity-card">
+                <h4>${activity.icon} ${activity.name}</h4>
+
+                <p class="small">${activity.description}</p>
+
+                <div class="activity-meta">
+                    <div class="small">
+                        <strong>📍 Dirección:</strong><br>
+                        ${activity.address}
+                    </div>
+
+                    <div class="button-row">
+                        <a
+                            class="button secondary"
+                            href="${mapsSearch(activity.query)}"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            📍 Google Maps
+                        </a>
+
+                        ${activity.booking ? `
+                            <a
+                                class="button neutral"
+                                href="${activity.booking}"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                🎟️ ${activity.bookingLabel}
+                            </a>
+                        ` : ""}
+                    </div>
+                </div>
+
+                ${activity.warning ? `
+                    <div class="warning">
+                        ⚠️ ${activity.warning}
+                    </div>
+                ` : ""}
+
+                <iframe
+                    class="map-frame small-map"
+                    title="Mapa de ${activity.name}"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="${mapsEmbed(activity.query)}"
+                ></iframe>
+            </article>
+        `;
+    }
+
+    function renderRestaurant(restaurant) {
+        return `
+            <article class="restaurant-card">
+                <span class="restaurant-tag">${restaurant.tag}</span>
+
+                <h4>🍽️ ${restaurant.name}</h4>
+
+                <p class="small">${restaurant.description}</p>
+
+                <p class="tiny">
+                    <strong>Dirección:</strong><br>
+                    ${restaurant.address}
+                </p>
+
+                <p class="tiny">
+                    <strong>Precio orientativo:</strong>
+                    ${restaurant.price}
+                </p>
+
+                <p class="tiny">
+                    ⚠️ ${restaurant.note}
+                </p>
+
+                <a
+                    class="button secondary"
+                    href="${mapsSearch(restaurant.query)}"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    📍 Abrir en Google Maps
+                </a>
+            </article>
+        `;
+    }
+
+    function dayTotal(day) {
+        return day.budget.activities +
+            day.budget.meals +
+            day.budget.transport;
+    }
+
+    function renderDay(day, index) {
+        const routeUrl = mapsDirections(
+            day.route.origin,
+            day.route.destination,
+            day.route.waypoints
+        );
+
+        return `
+            <details
+                id="${day.id}"
+                class="day"
+                ${index === 0 ? "open" : ""}
+            >
+                <summary>
+                    <div>
+                        <span class="day-label">Día ${day.number}</span>
+                        <h3 class="day-title">
+                            ${day.date}: ${day.title}
+                        </h3>
+                    </div>
+
+                    <div class="day-budget">
+                        <span>Presupuesto</span>
+                        <strong>${euro.format(dayTotal(day))}</strong>
+                    </div>
+                </summary>
+
+                <div class="day-content">
+                    ${renderTimeline(day.schedule)}
+
+                    <h4 class="subheading">Lugares y actividades</h4>
+
+                    <div class="grid grid-2">
+                        ${day.activities.map(renderActivity).join("")}
+                    </div>
+
+                    <h4
+                        class="subheading"
+                        style="margin-top:26px"
+                    >
+                        Restaurantes propuestos
+                    </h4>
+
+                    <div class="grid grid-3">
+                        ${day.restaurants.map(renderRestaurant).join("")}
+                    </div>
+
+                    <div class="ev-box">
+                        <strong>⚡ Coche eléctrico:</strong>
+                        ${day.ev}
+                    </div>
+
+                    <div class="button-row">
+                        <a
+                            class="button"
+                            href="${routeUrl}"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            🧭 Ver ruta completa del día
+                        </a>
+
+                        <a
+                            class="button secondary"
+                            href="${mapsSearch("cargadores coche eléctrico cerca de " + day.activities[0].query)}"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            ⚡ Buscar cargadores próximos
+                        </a>
+                    </div>
+                </div>
+            </details>
+        `;
+    }
+
+    function renderDays() {
+        document.getElementById("days-container").innerHTML =
+            days.map(renderDay).join("");
+    }
+
+    function renderChecklist() {
+        const saved = JSON.parse(
+            localStorage.getItem("navarra-checklist-2026") || "{}"
+        );
+
+        const html = reservations.map(group => `
+            <div class="checklist-group">
+                <h3>${group.day}</h3>
+
+                ${group.items.map(item => `
+                    <label
+                        class="check-item ${saved[item.id] ? "checked" : ""}"
+                    >
+                        <input
+                            type="checkbox"
+                            data-check-id="${item.id}"
+                            ${saved[item.id] ? "checked" : ""}
+                        >
+
+                        <span class="check-label">
+                            ${item.label}
+                            <br>
+                            <a
+                                href="${item.url}"
+                                target="_blank"
+                                rel="noopener"
+                                onclick="event.stopPropagation()"
+                            >
+                                Abrir reserva o información
+                            </a>
+                        </span>
+                    </label>
+                `).join("")}
+            </div>
+        `).join("");
+
+        document.getElementById("checklist-container").innerHTML = html;
+
+        document
+            .querySelectorAll("[data-check-id]")
+            .forEach(input => {
+                input.addEventListener("change", saveChecklist);
+            });
+    }
+
+    function saveChecklist() {
+        const state = {};
+
+        document
+            .querySelectorAll("[data-check-id]")
+            .forEach(input => {
+                state[input.dataset.checkId] = input.checked;
+                input.closest(".check-item")
+                    .classList.toggle("checked", input.checked);
+            });
+
+        localStorage.setItem(
+            "navarra-checklist-2026",
+            JSON.stringify(state)
+        );
+    }
+
+    function resetChecklist() {
+        localStorage.removeItem("navarra-checklist-2026");
+        renderChecklist();
+    }
+
+    function renderBudget() {
+        let cumulative = 0;
+
+        const rows = days.map(day => {
+            const total = dayTotal(day);
+            cumulative += total;
+
+            return `
+                <tr>
+                    <td>
+                        <strong>${day.shortDate}</strong><br>
+                        <span class="tiny">${day.title}</span>
+                    </td>
+                    <td>${euro.format(day.budget.activities)}</td>
+                    <td>${euro.format(day.budget.meals)}</td>
+                    <td>${euro.format(day.budget.transport)}</td>
+                    <td>${euro.format(cumulative)}</td>
+                    <td><strong>${euro.format(total)}</strong></td>
+                </tr>
+            `;
+        }).join("");
+
+        document.getElementById("budget-body").innerHTML = rows;
+        document.getElementById("grand-total").textContent =
+            euro.format(cumulative);
+    }
+
+    renderDays();
+    renderChecklist();
+    renderBudget();
+
+    document
+        .getElementById("reset-checklist")
+        .addEventListener("click", resetChecklist);
+
+    /*
+     * El parámetro de versión fuerza al navegador a revisar de nuevo
+     * el Service Worker después de publicar esta actualización.
+     */
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker
+                .register("./service-worker.js?v=20260716-2")
+                .catch(error => {
+                    console.warn(
+                        "No se pudo registrar el Service Worker:",
+                        error
+                    );
+                });
+        });
+    }
+</script>
+
 </body>
 </html>
