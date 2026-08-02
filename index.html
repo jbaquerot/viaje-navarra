@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <!-- Se permite el zoom nativo eliminando restricciones de escala máxima -->
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1, viewport-fit=cover"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
 
     <title>Guía familiar del Valle de Baztán 2026</title>
@@ -48,10 +49,6 @@
             --slate-800: #1e293b;
             --slate-700: #334155;
             --slate-600: #475569;
-            --slate-500: #64748b;
-            --slate-300: #cbd5e1;
-            --slate-200: #e2e8f0;
-            --slate-100: #f1f5f9;
             --slate-50: #f8fafc;
             --white: #ffffff;
             --shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
@@ -242,6 +239,14 @@
             border: 1px solid var(--slate-200);
             border-radius: 14px;
             background: var(--white);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .info-card:hover,
+        .activity-card:hover,
+        .restaurant-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
         }
 
         .info-card {
@@ -271,11 +276,85 @@
             border: 0;
             border-radius: 14px;
             background: var(--slate-100);
+            transition: all 0.3s ease;
         }
 
         .map-frame.small-map {
             height: 230px;
             margin-top: 14px;
+        }
+
+        /* Funcionalidad de Zoom para Mapas */
+        .map-container-zoomable {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .zoom-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--slate-300);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .zoom-btn:hover {
+            background: var(--white);
+        }
+
+        /* Modal para vista ampliada (Zoom) */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .zoom-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            height: 80vh;
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .zoom-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--red-700);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1010;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .day {
@@ -682,7 +761,8 @@
             .sticky-nav,
             .back-top,
             .button-row,
-            .map-frame {
+            .map-frame,
+            .zoom-btn {
                 display: none !important;
             }
 
@@ -848,18 +928,20 @@
         </h2>
 
         <p class="small">
-            El mapa se centra en Camping Baztán. Los botones diarios abren
-            las rutas completas con las principales paradas y restaurantes.
+            El mapa se centra en Camping Baztán. Puedes ampliarlo haciendo clic en el botón de zoom para verlo a pantalla completa.
         </p>
 
-        <iframe
-            class="map-frame"
-            title="Mapa de Camping Baztán y el Valle de Baztán"
-            loading="lazy"
-            allowfullscreen
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Camping%20Baztan%20Erratzu%20Navarra&output=embed"
-        ></iframe>
+        <div class="map-container-zoomable">
+            <button class="zoom-btn" onclick="zoomMap('Camping Baztan Erratzu Navarra')">🔍 Ampliar Mapa</button>
+            <iframe
+                class="map-frame"
+                title="Mapa de Camping Baztán y el Valle de Baztán"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Camping%20Baztan%20Erratzu%20Navarra&output=embed"
+            ></iframe>
+        </div>
     </section>
 
     <section aria-labelledby="itinerary-title">
@@ -988,6 +1070,14 @@
 
 </main>
 
+<!-- Modal de Zoom para Mapas -->
+<div id="zoomModal" class="zoom-modal" onclick="closeZoom()">
+    <div class="zoom-modal-content" onclick="event.stopPropagation()">
+        <button class="zoom-modal-close" onclick="closeZoom()">×</button>
+        <iframe id="zoomedMapFrame" style="width:100%; height:100%; border:0;" title="Mapa ampliado"></iframe>
+    </div>
+</div>
+
 <a class="back-top" href="#top" aria-label="Volver arriba">↑</a>
 
 <footer>
@@ -1034,6 +1124,23 @@
         return "https://www.google.com/maps?q=" +
             encodeURIComponent(query) +
             "&output=embed";
+    }
+
+    // Funciones para controlar el Zoom de los mapas
+    function zoomMap(query) {
+        const modal = document.getElementById('zoomModal');
+        const iframe = document.getElementById('zoomedMapFrame');
+        iframe.src = mapsEmbed(query);
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden'; // Bloquea scroll de fondo
+    }
+
+    function closeZoom() {
+        const modal = document.getElementById('zoomModal');
+        const iframe = document.getElementById('zoomedMapFrame');
+        iframe.src = '';
+        modal.style.display = 'none';
+        document.body.style.overflow = ''; // Restaura scroll
     }
 
     const days = [
@@ -2180,14 +2287,17 @@
                     </div>
                 ` : ""}
 
-                <iframe
-                    class="map-frame small-map"
-                    title="Mapa de ${activity.name}"
-                    loading="lazy"
-                    allowfullscreen
-                    referrerpolicy="no-referrer-when-downgrade"
-                    src="${mapsEmbed(activity.query)}"
-                ></iframe>
+                <div class="map-container-zoomable">
+                    <button class="zoom-btn" onclick="zoomMap('${activity.query.replace(/'/g, "\\'")}')">🔍 Ampliar</button>
+                    <iframe
+                        class="map-frame small-map"
+                        title="Mapa de ${activity.name}"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="${mapsEmbed(activity.query)}"
+                    ></iframe>
+                </div>
             </article>
         `;
     }
